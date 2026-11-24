@@ -1,0 +1,6 @@
+{
+  "name": "إدارة مترو بليتز",
+  "description": "تطبيق إدارة خاص لصناعة وإدارة أكواد الجوائز للعبة مترو بليتز ومتابعة تفعيلات اللاعبين عبر Firebase Firestore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

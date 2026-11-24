@@ -1,0 +1,115 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default-deny global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() &&
+        request.auth.token.email == 'ibrahim.abdo.9977799@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidCodeId(codeId) {
+      return codeId is string &&
+        codeId.size() >= 3 &&
+        codeId.size() <= 24 &&
+        codeId.matches('^[A-Z0-9_\\-]+$');
+    }
+
+    function isNonNegativeInt(val) {
+      return val is int && val >= 0 && val <= 100000000;
+    }
+
+    function isValidPromoCode(data, codeId) {
+      return data.code is string &&
+        data.code == codeId &&
+        isValidCodeId(data.code) &&
+        data.titleAr is string &&
+        data.titleAr.size() >= 1 &&
+        data.titleAr.size() <= 120 &&
+        data.titleEn is string &&
+        data.titleEn.size() >= 1 &&
+        data.titleEn.size() <= 120 &&
+        data.active is bool &&
+        isNonNegativeInt(data.coins) &&
+        isNonNegativeInt(data.keys) &&
+        isNonNegativeInt(data.mysteryBoxes) &&
+        isNonNegativeInt(data.goldenBoxes) &&
+        isNonNegativeInt(data.diamondBoxes) &&
+        isNonNegativeInt(data.hoverboards) &&
+        isNonNegativeInt(data.scoreBoosters) &&
+        isNonNegativeInt(data.headstarts) &&
+        isNonNegativeInt(data.maxUses) &&
+        (!('expiresAt' in data) || data.expiresAt == null || data.expiresAt is timestamp) &&
+        data.createdBy is string &&
+        data.createdBy.size() >= 1 &&
+        data.createdBy.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.createdAt <= request.time &&
+        data.updatedAt is timestamp &&
+        data.updatedAt <= request.time;
+    }
+
+    match /promo_codes/{codeId} {
+      allow get: if isAdmin() && isValidCodeId(codeId);
+      allow list: if isAdmin();
+
+      allow create: if isAdmin() &&
+        isValidCodeId(codeId) &&
+        incoming().createdBy == request.auth.uid &&
+        incoming().keys().hasAll([
+          'code', 'titleAr', 'titleEn', 'active',
+          'coins', 'keys', 'mysteryBoxes', 'goldenBoxes',
+          'diamondBoxes', 'hoverboards', 'scoreBoosters', 'headstarts',
+          'maxUses', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        incoming().keys().hasOnly([
+          'code', 'titleAr', 'titleEn', 'active',
+          'coins', 'keys', 'mysteryBoxes', 'goldenBoxes',
+          'diamondBoxes', 'hoverboards', 'scoreBoosters', 'headstarts',
+          'maxUses', 'expiresAt', 'createdBy', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidPromoCode(incoming(), codeId);
+
+      allow update: if isAdmin() &&
+        isValidCodeId(codeId) &&
+        isValidPromoCode(incoming(), codeId) &&
+        incoming().code == existing().code &&
+        incoming().createdBy == existing().createdBy &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'titleAr', 'titleEn', 'active',
+          'coins', 'keys', 'mysteryBoxes', 'goldenBoxes',
+          'diamondBoxes', 'hoverboards', 'scoreBoosters', 'headstarts',
+          'maxUses', 'expiresAt', 'updatedAt'
+        ]);
+
+      allow delete: if isAdmin() && isValidCodeId(codeId);
+
+      match /redemptions/{redemptionId} {
+        allow get: if isAdmin() && isValidCodeId(codeId) && isValidId(redemptionId);
+        allow list: if isAdmin() && isValidCodeId(codeId);
+        allow create, update, delete: if false;
+      }
+    }
+  }
+}

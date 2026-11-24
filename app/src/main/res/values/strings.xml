@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">إدارة مترو بليتز</string>
+    <string name="admin_panel_subtitle">لوحة تحكم أكواد الجوائز</string>
+    <string name="sign_in_title">لوحة إدارة مترو بليتز</string>
+    <string name="sign_in_description">إدارة أكواد الجوائز ومتابعة تفعيلات اللاعبين مباشرة عبر قاعدة بيانات اللعبة.</string>
+    <string name="sign_in_restricted_note">الدخول مقتصر على المشرف المصرّح له فقط عبر حساب Google.</string>
+    <string name="sign_in_google_button">تسجيل الدخول بحساب Google</string>
+    <string name="signing_in_progress">جاري التحقق من الحساب…</string>
+
+    <string name="unauthorized_title">غير مصرح بالدخول</string>
+    <string name="unauthorized_message">الحساب الحالي لا يملك صلاحية الوصول إلى لوحة تحكم مترو بليتز.</string>
+    <string name="unauthorized_current_account">الحساب المسجّل حالياً</string>
+    <string name="unauthorized_allowed_note">الدخول متاح حصرياً لحساب المشرف المعتمد فقط.</string>
+    <string name="sign_out_switch_account">تسجيل الخروج وتبديل الحساب</string>
+
+    <string name="sign_out_action">تسجيل الخروج</string>
+    <string name="create_code_fab">كود جديد</string>
+    <string name="search_codes_placeholder">ابحث بالكود أو العنوان…</string>
+
+    <string name="stat_total_codes">إجمالي الأكواد</string>
+    <string name="stat_active_codes">النشطة</string>
+    <string name="stat_inactive_codes">المتوقفة / المنتهية</string>
+
+    <string name="filter_all">الكل</string>
+    <string name="filter_active">نشط</string>
+    <string name="filter_inactive">متوقف</string>
+    <string name="filter_expired">منتهي</string>
+
+    <string name="status_active">نشط</string>
+    <string name="status_inactive">متوقف</string>
+    <string name="status_expired">منتهي الصلاحية</string>
+
+    <string name="action_copy_code">نسخ الكود</string>
+    <string name="action_edit">تعديل</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_redemptions">المفعّلون</string>
+    <string name="action_back">رجوع</string>
+    <string name="action_save">حفظ التعديلات</string>
+    <string name="action_create">إنشاء الكود</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_generate_random">توليد عشوائي</string>
+    <string name="action_retry">إعادة المحاولة</string>
+
+    <string name="label_max_uses">الحد الأقصى للاستخدام</string>
+    <string name="label_unlimited">غير محدود</string>
+    <string name="label_expires_at">تاريخ الانتهاء</string>
+    <string name="label_no_expiry">بدون تاريخ انتهاء</string>
+    <string name="label_redemptions_count">التفعيلات</string>
+
+    <string name="reward_coins">عملات</string>
+    <string name="reward_keys">مفاتيح</string>
+    <string name="reward_mystery_boxes">صناديق غامضة</string>
+    <string name="reward_golden_boxes">صناديق ذهبية</string>
+    <string name="reward_diamond_boxes">صناديق ماسية</string>
+    <string name="reward_hoverboards">ألواح طائرة</string>
+    <string name="reward_score_boosters">معززات نقاط</string>
+    <string name="reward_headstarts">انطلاقات سريعة</string>
+
+    <string name="editor_create_title">إنشاء كود جائزة جديد</string>
+    <string name="editor_edit_title">تعديل كود الجائزة</string>
+    <string name="editor_section_identity">بيانات الكود الأساسية</string>
+    <string name="editor_section_rewards">الجوائز والمكافآت</string>
+    <string name="editor_section_limits">الحدود وصلاحية الكود</string>
+    <string name="field_code_label">الكود (إنجليزي كبير 3–24 حرفاً بدون مسافات)</string>
+    <string name="field_title_ar_label">العنوان بالعربية</string>
+    <string name="field_title_en_label">العنوان بالإنجليزية</string>
+    <string name="field_active_label">تفعيل الكود للاستخدام</string>
+    <string name="field_max_uses_hint">0 يعني استخدام غير محدود</string>
+    <string name="field_expiry_toggle">تحديد تاريخ انتهاء صلاحية</string>
+    <string name="field_pick_date">اختيار التاريخ</string>
+
+    <string name="delete_dialog_title">تأكيد حذف الكود</string>
+    <string name="delete_dialog_message">هل أنت متأكد من حذف الكود نهائياً؟ لا يمكن التراجع عن هذا الإجراء.</string>
+    <string name="delete_dialog_confirm">حذف نهائي</string>
+
+    <string name="empty_codes_title">لا توجد أكواد جوائز بعد</string>
+    <string name="empty_codes_subtitle">اضغط على زر «كود جديد» لصناعة أول كود مكافآت للاعبي مترو بليتز.</string>
+    <string name="empty_filter_title">لا توجد نتائج مطابقة</string>
+    <string name="empty_filter_subtitle">جرّب تغيير كلمة البحث أو تصفية الحالة.</string>
+
+    <string name="redemptions_screen_title">سجل تفعيلات الكود</string>
+    <string name="redemptions_search_placeholder">ابحث باسم اللاعب أو المعرّف…</string>
+    <string name="redemptions_empty_title">لم يفعّل أي لاعب هذا الكود بعد</string>
+    <string name="redemptions_empty_subtitle">بمجرد استخدام الكود داخل لعبة مترو بليتز ستظهر أسماء اللاعبين هنا فوراً.</string>
+    <string name="redemptions_total_players">إجمالي اللاعبين المفعّلين</string>
+    <string name="player_unknown_name">لاعب مترو بليتز</string>
+</resources>

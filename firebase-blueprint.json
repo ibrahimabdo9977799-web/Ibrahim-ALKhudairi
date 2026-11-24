@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "PromoCode": {
+      "title": "PromoCode",
+      "description": "Reward promo code managed by the Metro Blitz admin console.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "description": "Uppercase English promo code (3 to 24 characters, no spaces), identical to the document ID."
+        },
+        "titleAr": {
+          "type": "string",
+          "description": "Arabic display title for the reward code."
+        },
+        "titleEn": {
+          "type": "string",
+          "description": "English display title for the reward code."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the promo code is currently active."
+        },
+        "coins": {
+          "type": "integer",
+          "description": "Number of coins rewarded."
+        },
+        "keys": {
+          "type": "integer",
+          "description": "Number of keys rewarded."
+        },
+        "mysteryBoxes": {
+          "type": "integer",
+          "description": "Number of mystery boxes rewarded."
+        },
+        "goldenBoxes": {
+          "type": "integer",
+          "description": "Number of golden boxes rewarded."
+        },
+        "diamondBoxes": {
+          "type": "integer",
+          "description": "Number of diamond boxes rewarded."
+        },
+        "hoverboards": {
+          "type": "integer",
+          "description": "Number of hoverboards rewarded."
+        },
+        "scoreBoosters": {
+          "type": "integer",
+          "description": "Number of score boosters rewarded."
+        },
+        "headstarts": {
+          "type": "integer",
+          "description": "Number of headstarts rewarded."
+        },
+        "maxUses": {
+          "type": "integer",
+          "description": "Maximum number of redemptions allowed (0 means unlimited)."
+        },
+        "expiresAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional expiration Firestore Timestamp."
+        },
+        "createdBy": {
+          "type": "string",
+          "description": "UID of the admin who created the promo code."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the promo code was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the promo code was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "code",
+        "titleAr",
+        "titleEn",
+        "active",
+        "coins",
+        "keys",
+        "mysteryBoxes",
+        "goldenBoxes",
+        "diamondBoxes",
+        "hoverboards",
+        "scoreBoosters",
+        "headstarts",
+        "maxUses",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PromoRedemption": {
+      "title": "PromoRedemption",
+      "description": "Record of a player redeeming a specific promo code.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Player Firebase Auth UID."
+        },
+        "playerName": {
+          "type": "string",
+          "description": "Player display name."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Alternative player display name field."
+        },
+        "redeemedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Timestamp when the player redeemed the promo code."
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/promo_codes/{codeId}": {
+      "schema": {
+        "$ref": "#/entities/PromoCode"
+      },
+      "description": "Promo codes collection indexed by uppercase English code ID."
+    },
+    "/promo_codes/{codeId}/redemptions/{redemptionId}": {
+      "schema": {
+        "$ref": "#/entities/PromoRedemption"
+      },
+      "description": "Subcollection of player redemption records per promo code."
+    }
+  }
+}
